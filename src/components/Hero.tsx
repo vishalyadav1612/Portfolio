@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiDownload, FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
-import confetti from 'canvas-confetti';
+import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
 
 const titles = ["AI Engineer", "Data Analyst", "Machine Learning Enthusiast", "GenAI Developer"];
@@ -45,40 +44,7 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, [subText, isDeleting, titleIdx, typingSpeed]);
 
-  // Confetti explosion handler
-  const handleResumeDownload = () => {
-    // Fire confetti from the bottom left and bottom right corners
-    const duration = 2 * 1000;
-    const end = Date.now() + duration;
 
-    const frame = () => {
-      confetti({
-        particleCount: 5,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0, y: 0.8 },
-        colors: ['#3b82f6', '#06b6d4', '#a855f7']
-      });
-      confetti({
-        particleCount: 5,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1, y: 0.8 },
-        colors: ['#3b82f6', '#06b6d4', '#a855f7']
-      });
-
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
-    };
-    frame();
-
-    // Trigger printing/downloading
-    const printElement = document.getElementById('printable-resume');
-    if (printElement) {
-      window.print();
-    }
-  };
 
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -168,13 +134,7 @@ export default function Hero() {
               <FiArrowRight className="w-4 h-4" />
             </button>
 
-            <button
-              onClick={handleResumeDownload}
-              className="flex items-center space-x-2 px-6 py-3 rounded-full glassmorphism hover:bg-foreground/5 text-foreground/90 hover:text-primary font-medium shadow-md hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
-            >
-              <FiDownload className="w-4 h-4" />
-              <span>Resume PDF</span>
-            </button>
+
           </motion.div>
 
           {/* Social connections */}
